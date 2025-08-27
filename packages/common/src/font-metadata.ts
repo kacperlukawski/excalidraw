@@ -111,6 +111,22 @@ export const FONT_METADATA: Record<number, FontMetadata> = {
     },
     private: true,
   },
+  [FONT_FAMILY.Roboto]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 1900,
+      descender: -500,
+      lineHeight: 1.2,
+    },
+  },
+  [FONT_FAMILY["Roboto Mono"]]: {
+    metrics: {
+      unitsPerEm: 2048,
+      ascender: 2146,
+      descender: -555,
+      lineHeight: 1.2,
+    },
+  },
   [FONT_FAMILY_FALLBACKS.Xiaolai]: {
     metrics: {
       unitsPerEm: 1000,
