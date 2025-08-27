@@ -20,7 +20,12 @@ const pick = <R extends Record<string, any>, K extends readonly (keyof R)[]>(
 export type ColorPickerColor =
   | Exclude<keyof oc, "indigo" | "lime">
   | "transparent"
-  | "bronze";
+  | "bronze"
+  | "qdrantblue"
+  | "qdrantgreen"
+  | "qdrantorange"
+  | "qdrantred"
+  | "qdrantnavy";
 export type ColorTuple = readonly [string, string, string, string, string];
 export type ColorPalette = Merge<
   Record<ColorPickerColor, ColorTuple>,
@@ -44,7 +49,7 @@ export const CANVAS_PALETTE_SHADE_INDEXES = [0, 1, 2, 3, 4] as const;
 export const getSpecificColorShades = (
   color: Exclude<
     ColorPickerColor,
-    "transparent" | "white" | "black" | "bronze"
+    "transparent" | "white" | "black" | "bronze" | "qdrantblue" | "qdrantgreen"  | "qdrantorange"  | "qdrantred"  | "qdrantnavy"
   >,
   indexArr: Readonly<ColorShadesIndexes>,
 ) => {
@@ -69,6 +74,12 @@ export const COLOR_PALETTE = {
   orange: getSpecificColorShades("orange", ELEMENTS_PALETTE_SHADE_INDEXES),
   // radix bronze shades 3,5,7,9,11
   bronze: ["#f8f1ee", "#eaddd7", "#d2bab0", "#a18072", "#846358"],
+  // custom colors specific to Qdrant
+  qdrantblue: ["#F2F6FF", "#F2F6FF", "#F2F6FF", "#1F3266", "#1F3266"],
+  qdrantgreen: ["#DBFDEC", "#DBFDEC", "#DBFDEC", "#125535", "#125535"],
+  qdrantorange: ["#FFF1C6", "#FFF1C6", "#FFF1C6", "#F9930B", "#F9930B"],
+  qdrantred: ["#FEE2E2", "#FEE2E2", "#FEE2E2", "#DC244C", "#DC244C"],
+  qdrantnavy: ["#DCE4FA", "#DCE4FA", "#DCE4FA", "#102252", "#102252"],
 } as ColorPalette;
 
 const COMMON_ELEMENT_SHADES = pick(COLOR_PALETTE, [
@@ -90,20 +101,20 @@ const COMMON_ELEMENT_SHADES = pick(COLOR_PALETTE, [
 
 // ORDER matters for positioning in quick picker
 export const DEFAULT_ELEMENT_STROKE_PICKS = [
-  COLOR_PALETTE.black,
-  COLOR_PALETTE.red[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
-  COLOR_PALETTE.green[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
-  COLOR_PALETTE.blue[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
-  COLOR_PALETTE.yellow[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
+  COLOR_PALETTE.qdrantblue[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
+  COLOR_PALETTE.qdrantgreen[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
+  COLOR_PALETTE.qdrantorange[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
+  COLOR_PALETTE.qdrantred[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
+  COLOR_PALETTE.qdrantnavy[DEFAULT_ELEMENT_STROKE_COLOR_INDEX],
 ] as ColorTuple;
 
 // ORDER matters for positioning in quick picker
 export const DEFAULT_ELEMENT_BACKGROUND_PICKS = [
-  COLOR_PALETTE.transparent,
-  COLOR_PALETTE.red[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
-  COLOR_PALETTE.green[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
-  COLOR_PALETTE.blue[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
-  COLOR_PALETTE.yellow[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
+  COLOR_PALETTE.qdrantblue[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
+  COLOR_PALETTE.qdrantgreen[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
+  COLOR_PALETTE.qdrantorange[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
+  COLOR_PALETTE.qdrantred[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
+  COLOR_PALETTE.qdrantnavy[DEFAULT_ELEMENT_BACKGROUND_COLOR_INDEX],
 ] as ColorTuple;
 
 // ORDER matters for positioning in quick picker
