@@ -153,6 +153,7 @@ export const DEFAULT_ELEMENT_STROKE_COLOR_PALETTE = {
   customwarning: COLOR_PALETTE.customwarning,
   customerror: COLOR_PALETTE.customerror,
   // rest
+  customneutrallight: COLOR_PALETTE.customneutrallight,
   ...COMMON_ELEMENT_SHADES,
 } as const;
 
@@ -164,7 +165,8 @@ export const DEFAULT_ELEMENT_BACKGROUND_COLOR_PALETTE = {
   customsuccess: COLOR_PALETTE.customsuccess,
   customwarning: COLOR_PALETTE.customwarning,
   customerror: COLOR_PALETTE.customerror,
-
+  // rest
+  customneutraldark: COLOR_PALETTE.customneutraldark,
   ...COMMON_ELEMENT_SHADES,
 } as const;
 
